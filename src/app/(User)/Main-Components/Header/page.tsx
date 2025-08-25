@@ -1,13 +1,16 @@
 "use client";
-import React from 'react';
+import React, {useState, useEffect} from 'react';
 import Link from 'next/link'; // Not used in current code but okay to leave
 import SwitchPage from '../SwitchPage/SwitchPageComponent';
  // Assuming this is a component for switching pages
 
 export default function Header() {
+  /* useEffect (()=>{
+    alert(localStorage.getItem('theme'));
+  }); */
   return (
-    <header className="shadow sticky z-50 top-0 ">
-      <nav className="bg-white border-gray-200 flex justify-between items-center px-4 lg:px-6 py-2.5">
+    <div className={`shadow sticky z-50 top-0`}  >
+      <nav className="headers bg-white border-gray-200 flex justify-between items-center px-4 lg:px-6 py-2.5">
         <Link href="/" className="flex items-center">
           <img
             src="/images/png-transparent-shopee-logo-thumbnail-removebg-preview.png"
@@ -23,6 +26,6 @@ export default function Header() {
         </div>
         <SwitchPage />
       </nav>
-    </header>
+    </div >
   );
 }
