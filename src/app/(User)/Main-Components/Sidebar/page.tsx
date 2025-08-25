@@ -16,7 +16,7 @@ export default function Sidebar() { // initilize and export Sidebar component
     { label: 'Attendance', children: [{ name: "Add Attendance", href: "/Attendance-Detail/Add_New_Attendance" }, { name: "View Attendance Stats", href: "#" }] },
     { label: 'Productions', children: [/* { name: "Profile", href: "/Accounts-Setting/Profile" }, { name: "Account", href: "/Accounts-Setting/Account" } */] },
     { label: 'Networking', children: [/* { name: "Profile", href: "/Accounts-Setting/Profile" }, { name: "Account", href: "/Accounts-Setting/Account" } */] },
-    { label: 'Supplier List', children: [{ name: "Add New Supplier", href: "/Accounts-Setting/Profile" }, { name: "All Suppliers", href: "#" }]},
+    { label: 'Supplier List', children: [{ name: "Add New Supplier", href: "/Supplier-List/Add-New-Supplier" }, { name: "All Suppliers", href: "#" }]},
     { label: 'Work Orders', children: [/* { name: "Sales", href: "/Reports/Sales" }, { name: "Expenses", href: "/Reports/Expenses" } */] },
   ];
 
