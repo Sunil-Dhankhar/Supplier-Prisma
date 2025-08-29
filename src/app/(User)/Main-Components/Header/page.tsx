@@ -13,7 +13,7 @@ export default function Header() {
       <nav className="headers bg-white border-gray-200 flex justify-between items-center px-4 lg:px-6 py-2.5">
         <Link href="/" className="flex items-center">
           <img
-            src="/images/png-transparent-shopee-logo-thumbnail-removebg-preview.png"
+            src="/images/3d-link-logo-brand-design-png-image-12-removebg-preview.png"
             className="mr-3 h-12"
             alt="Logo"
           />

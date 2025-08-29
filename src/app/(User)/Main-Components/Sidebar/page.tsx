@@ -2,8 +2,10 @@
 import React, { useState } from 'react'; // import react library wihth useState hook
 import { FiMenu, FiChevronDown, FiChevronUp } from 'react-icons/fi'; // import rect fi icon library
 import Link from 'next/link';// import Link for navigation
+import { useRouter } from 'next/navigation';
 
 export default function Sidebar() { // initilize and export Sidebar component
+  const router = useRouter();
   const [isOpen, setIsOpen] = useState(false); // initlize state for mobile sidebar
   const [expandedMenu, setExpandedMenu] = useState<string | null>(null); // initilize state for expand Accordion menu
 
@@ -45,7 +47,7 @@ export default function Sidebar() { // initilize and export Sidebar component
               <li key={label} className="mb-2">{/* set uniqe key for li key */}
                 {/* create button for expand the main menu item or category  */}
                 <button
-                  onClick={() => toggleMenu(label)} /* onclick of button call the toggleMenu function */
+                  onClick={() => (label !== "Dashboard") ? toggleMenu(label) : router.push('/')} /* onclick of button call the toggleMenu function */
                   className="flex justify-between items-center w-full px-2 py-2 hover:bg-gray-700 rounded focus:outline-none"
                   aria-expanded={expandedMenu === label}
                 > 

@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Sidebar from "./Main-Components/Sidebar/page";
 import Header from "./Main-Components/Header/page";
+import { CountryProvider } from '@/countryContext/countrylist';
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -28,7 +29,10 @@ export default function RootLayout({
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased `} >
         <Header />
         <Sidebar />
-        <div className="ml-0 md:ml-50">{children}</div>
+        <CountryProvider>
+        <div className="ml-0 md:ml-60">{children}</div>
+        </CountryProvider>
+        {/* {children} */}
       </body>
     </html>
   );
