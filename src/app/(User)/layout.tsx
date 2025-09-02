@@ -4,6 +4,8 @@ import "./globals.css";
 import Sidebar from "./Main-Components/Sidebar/page";
 import Header from "./Main-Components/Header/page";
 import { CountryProvider } from '@/countryContext/countrylist';
+import { createTables } from "@/lib/db";
+
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -37,3 +39,6 @@ export default function RootLayout({
     </html>
   );
 }
+
+createTables();
+

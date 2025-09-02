@@ -75,7 +75,7 @@ export default function AttendanceStats() {
             </thead>
             <tbody>
               {attendanceData.map((log, index) => (
-                <tr key="">
+                <tr key={log.userid}>
                   <td className="px-4 text-center py-2 border-b">{index + 1}</td>
                   <td className="px-4 text-center py-2 border-b">
                     {log.username

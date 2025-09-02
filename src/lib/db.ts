@@ -21,10 +21,46 @@ export async function query<T = any>(
   try {
     conn = await pool.getConnection();
     const res = await conn.query(sql, values);
-    if (Array.isArray(res)) {
-      return res as T[];
-    }
+    if (Array.isArray(res)) return res as T[];
     return [] as T[];
+  } finally {
+    if (conn) conn.release();
+  }
+}
+
+// Function to create tables if they don't exist
+export async function createTables() {
+  let conn: PoolConnection | undefined;
+  try {
+    conn = await pool.getConnection();
+
+    await conn.query(`
+      CREATE TABLE IF NOT EXISTS users (
+        id INT(11) NOT NULL AUTO_INCREMENT,
+        username VARCHAR(255) NOT NULL,
+        password VARCHAR(255) NOT NULL,
+        email VARCHAR(255),
+        role ENUM('admin','employe') NOT NULL,
+        PRIMARY KEY (id)
+      )
+    `);
+
+    await conn.query(`
+      CREATE TABLE IF NOT EXISTS attendance (
+        id INT(11) NOT NULL AUTO_INCREMENT,
+        userid INT(11) NOT NULL,
+        status ENUM('present','absent') NOT NULL,
+        extra FLOAT DEFAULT NULL,
+        less FLOAT DEFAULT NULL,
+        created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        PRIMARY KEY (id),
+        FOREIGN KEY (userid) REFERENCES users(id) ON DELETE CASCADE
+      )
+    `);
+
+    console.log("Tables created or already exist.");
+  } catch (err) {
+    console.error("Error creating tables:", err);
   } finally {
     if (conn) conn.release();
   }
