@@ -15,7 +15,7 @@ export default function Sidebar() { // initilize and export Sidebar component
     // Navigation items with submenus
   const navItems = [ // set the navigation items with objects values
     { label: 'Dashboard', children: [/* { name: "Overview", href: "/Home/Overview" }, { name: "Stats", href: "/Home/Stats" } */] }, 
-    { label: 'Attendance', children: [{ name: "Add Attendance", href: "/Attendance-Detail/Add_New_Attendance" }, { name: "View Attendance Stats", href: "#" }] },
+    { label: 'Attendance', children: [{ name: "Add Attendance", href: "/Attendance-Detail/Add_New_Attendance" }, { name: "View Attendance Stats", href: "/Attendance-Detail/View-Attendance-Stats" }] },
     { label: 'Productions', children: [/* { name: "Profile", href: "/Accounts-Setting/Profile" }, { name: "Account", href: "/Accounts-Setting/Account" } */] },
     { label: 'Networking', children: [/* { name: "Profile", href: "/Accounts-Setting/Profile" }, { name: "Account", href: "/Accounts-Setting/Account" } */] },
     { label: 'Supplier List', children: [{ name: "Add New Supplier", href: "/Supplier-List/Add-New-Supplier" }, { name: "All Suppliers", href: "#" }]},
