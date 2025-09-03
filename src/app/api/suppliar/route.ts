@@ -1,41 +1,63 @@
-// import { NextResponse } from "next/server";
-// import { query } from "@/lib/db";
+import { NextResponse } from 'next/server';
+import { query } from '@/lib/db'; // Adjust this import as needed
 
-// export async function GET() {
-//   try {
-//     const rows = await query(
-//       "SELECT attendance.*, users.username FROM attendance JOIN users ON attendance.userid = users.id"
-//     );
-//     return NextResponse.json(rows);
-//   } catch (err: any) {
-//     console.error("DB error:", err.message, err.stack);
-//     return NextResponse.json({ error: err.message }, { status: 500 });
-//   }
-// }
 
-// export async function POST(req: Request) {
-//   try {
-//     const body = await req.json();
-//     const { userId, status, extra, less } = body;
+// get data from the database vai get method
+export async function GET() {
+  try {
+    const rows = await query<{ id: number;  }>(
+      "SELECT * FROM suppliers"
+    );
+    return NextResponse.json(rows);
+  } catch (err: any) {
+    console.error("DB error:", err);
+    return NextResponse.json({ error: "Database error" }, { status: 500 });
+  }
+}
 
-//     if (!extra || !less) {
-//       return NextResponse.json(
-//         { error: "userId and status are required" },
-//         { status: 400 }
-//       );
-//     }
 
-//     const result = await query(
-//       "INSERT INTO attendance (userid, status, extra, less) VALUES (?, ?, ?, ?)",
-//       [userId, status, extra || null, less || null]
-//     );
+export async function POST(req: Request) {
+  try {
+    const body = await req.json();
+    console.log('Received data:', body);
 
-//     return NextResponse.json({
-//       message: "Attendance saved",
-//       insertId: (result as any).insertId,
-//     });
-//   } catch (err: any) {
-//     console.error("DB error:", err);
-//     return NextResponse.json({ error: "Database error" }, { status: 500 });
-//   }
-// }
+    const { fname, lname, email, contact_details, certification, com_address, com_website, country, 
+      since, legal_source, product_deals, tax_id, vendor_type } = body;
+
+    if (!fname || !lname || !email || !contact_details || !product_deals || !com_address || !country || !since || !vendor_type || !legal_source || !tax_id) {
+      return NextResponse.json({ error: "Missing required fields" }, { status: 400 });
+    }
+
+    const contactArray = contact_details.split(',').map(num => num.trim());
+    const productArray = product_deals.split(',').map(item => item.trim());
+    const certifiedArray = certification.split(',').map(item => item.trim());
+
+    const contacts = JSON.stringify(contactArray);
+    const products = JSON.stringify(productArray);
+    const certified = JSON.stringify(certifiedArray);
+
+    console.log(' Processed contacts:', contacts);
+    console.log(' Processed products:', products);
+    console.log(' Processed certifications:', certified);
+
+    const result = await query( 
+      `INSERT INTO suppliers (fname, lname, email, phone, com_address, website, country, vendor_type, legal_source, products, tax_id, certified, since ) 
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      [ fname, lname, email, contacts, com_address, com_website, country, vendor_type, legal_source, products, tax_id, certified, since ]
+    );
+
+    return NextResponse.json({
+      message: 'Supplier record saved',
+      insertId: (result as any).insertId,
+    });
+
+  } catch (err: any) {
+    console.error(' Server error:', err.message);
+    console.error(err.stack);
+
+    return NextResponse.json(
+      { error: 'Internal Server Error', detail: err.message },
+      { status: 500 }
+    );
+  }
+}

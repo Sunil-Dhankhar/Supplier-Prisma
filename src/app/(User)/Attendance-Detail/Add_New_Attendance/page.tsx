@@ -269,20 +269,11 @@ export default function AddAttendance() {
       </div>
 
       <div className="mt-10 p-4 bg-white dark:bg-gray-200 rounded shadow">
-        {/* <div className="flex items-center justify-between mb-4">
-          <h2 className="text-lg font-bold text-gray-800">Attendance Log</h2>
-          <select value={filter} onChange={(e) => setFilter(e.target.value as "All" | AttendanceStatus)} className="px-3 py-1 border rounded-md" >
-            <option value="All">All</option>
-            <option value="present">Present</option>
-            <option value="absent">Absent</option>
-          </select>
-        </div> */}
-
-        {filteredLogs.length > 0 ? ( // Check if there are any logs to display
-          <div className="overflow-hidden rounded-lg shadow-md bg-white ring-1 ring-gray-200">
+        {filteredLogs.length > 0 ? (
+          <div className="overflow-x-auto rounded-lg shadow-md bg-white ring-1 ring-gray-200">
             <table className="min-w-full text-left border border-gray-300">
-              <thead className="bg-gray-100 ">
-                <tr className=''>
+              <thead className="bg-gray-100">
+                <tr>
                   <th className="py-2 px-4 border-b">#</th>
                   <th className="py-2 px-4 border-b">Employee ID</th>
                   <th className="py-2 px-4 border-b">Employee Name</th>
@@ -292,8 +283,14 @@ export default function AddAttendance() {
                 </tr>
               </thead>
               <tbody>
-                {filteredLogs.map((log, index) => ( // Map over the filtered logs to create table rows
-                  <tr key={index} className={` ${log.status === "PRESENT" ? "bg-green-700 hover:bg-green-500 text-white" : "bg-red-700 hover:bg-red-500 text-white"}`}>
+                {filteredLogs.map((log, index) => (
+                  <tr
+                    key={index}
+                    className={`${log.status === "PRESENT"
+                        ? "bg-green-700 hover:bg-green-500 text-white"
+                        : "bg-red-700 hover:bg-red-500 text-white"
+                      }`}
+                  >
                     <td className="py-2 px-4 border-b">{index + 1}</td>
                     <td className="py-2 px-4 border-b">{log.id}</td>
                     <td className="py-2 px-4 border-b">{log.empName}</td>
@@ -309,6 +306,7 @@ export default function AddAttendance() {
           <p className="text-gray-600">No attendance records found.</p>
         )}
       </div>
+
     </div>
   );
 }

@@ -58,6 +58,27 @@ export async function createTables() {
       )
     `);
 
+    await conn.query(`
+          CREATE TABLE IF NOT EXISTS suppliers (
+          id INT(11) NOT NULL AUTO_INCREMENT,
+          fname VARCHAR(100),
+          lname VARCHAR(100),
+          email VARCHAR(100),
+          phone longtext,
+          com_address VARCHAR(255),
+          website VARCHAR(255),
+          country VARCHAR(100),
+          vendor_type VARCHAR(100),
+          legal_source VARCHAR(100),
+          products longtext,
+          tax_id VARCHAR(100),
+          certified longtext,
+          since varchar(100),
+          created_on DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+          PRIMARY KEY (id)
+        )
+    `);
+
     console.log("Tables created or already exist.");
   } catch (err) {
     console.error("Error creating tables:", err);
