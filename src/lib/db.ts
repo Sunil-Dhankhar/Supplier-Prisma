@@ -40,7 +40,7 @@ export async function createTables() {
         username VARCHAR(255) NOT NULL,
         password VARCHAR(255) NOT NULL,
         email VARCHAR(255),
-        role ENUM('admin','employe') NOT NULL,
+        role INT(11) NOT NULL,
         PRIMARY KEY (id)
       )
     `);
@@ -75,6 +75,14 @@ export async function createTables() {
           certified longtext,
           since varchar(100),
           created_on DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+          PRIMARY KEY (id)
+        )
+    `);
+
+    await conn.query(`
+        CREATE TABLE IF NOT EXISTS roles (
+          id INT(11) NOT NULL AUTO_INCREMENT,
+          role ENUM('admin','user','manager') NOT NULL,
           PRIMARY KEY (id)
         )
     `);

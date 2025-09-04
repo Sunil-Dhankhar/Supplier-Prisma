@@ -4,7 +4,7 @@ export default function Home() {
   return (
     <div className="min-h-screen p-6 md:p-10">
       {/* Header */}
-      <header className="mb-8">
+      <header className="mb-8 -mt-10 md:mt-0">
         <h1 className="text-4xl font-bold">Dashboard Home</h1>
         <p className="mt-2">
           Welcome back! Here's a quick overview of your dashboard.

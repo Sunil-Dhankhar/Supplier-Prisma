@@ -15,18 +15,18 @@ export default function Sidebar() { // initilize and export Sidebar component
   // Navigation items with submenus
   const navItems = [
     { label: 'Dashboard', href: "/" },
-    { label: 'Attendance', children: [{ name: "Add Attendance", href: "/Attendance-Detail/Add_New_Attendance" }, { name: "View Attendance Stats", href: "/Attendance-Detail/View-Attendance-Stats" }] },
+    { label: 'Attendance', href: "/Attendance-Detail/Add_New_Attendance/"},
     { label: 'Productions', children: [] },
     { label: 'Networking', children: [] },
     { label: 'Supplier List', children: [{ name: "Add New Supplier", href: "/Supplier-List/Add-New-Supplier" }, { name: "All Suppliers", href: "/Supplier-List/View-All-Suppliers" }] },
     { label: 'Work Orders', children: [] },
-    { label: 'Add User', href: "/add-user/" },
+    { label: 'Users', children: [{ name: "Add User", href: "/users/add-user" }, { name: "All Users", href: "/users/all-users" }] },
   ];
 
   return (
     <>
       {/* Mobile topbar with hamburger menu Icon */}
-      <div className="md:hidden bg-gray-800 text-white flex justify-between items-center p-4 mb-15">{/* activate this div when screen size is less than 768px */}
+      <div className="md:hidden bg-gray-800 text-white flex justify-between items-center p-4 mb-10">{/* activate this div when screen size is less than 768px */}
         <h1 className="text-lg font-bold">Erosteps Dashboard</h1>
         <button onClick={() => setIsOpen(true)} aria-label="Open menu" className="focus:outline-none">{/* hamburger button with call back function for change state */}
           <FiMenu size={24} /> {/* hamburger icon */}

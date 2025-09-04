@@ -1,6 +1,11 @@
 "use client";
 
-import { useState, FormEvent } from "react";
+import { useState, useEffect, FormEvent } from "react";
+
+interface Role {
+  id: string;
+  role: string;
+}
 
 export default function AddUserPage() {
   const [formData, setFormData] = useState({
@@ -10,7 +15,24 @@ export default function AddUserPage() {
     role: "",
   });
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
+  const [roles, setRoles] = useState<Role[]>([]);
+
+  useEffect(() => {
+    const fetchRoles = async () => {
+      try {
+        const res = await fetch("/api/roles");
+        const data: Role[] = await res.json();
+        setRoles(data);
+      } catch (error) {
+        console.error("Failed to fetch roles", error);
+      }
+    };
+    fetchRoles();
+  }, []);
+
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
+  ) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
@@ -37,10 +59,13 @@ export default function AddUserPage() {
   };
 
   return (
-    <div className="flex justify-center mt-16">
+    <div className="flex justify-center -mt-10 md:mt-15 ">
       <div className="w-full max-w-md bg-white p-8 rounded-lg shadow-lg">
-        <h2 className="text-2xl font-bold text-center mb-6 text-gray-800">Add User</h2>
+        <h2 className="text-2xl font-bold text-center mb-6 text-gray-800">
+          Add User
+        </h2>
         <form onSubmit={handleSubmit} className="space-y-4">
+          {/* Email */}
           <div>
             <label className="block text-gray-700 mb-1">Email</label>
             <input
@@ -53,6 +78,7 @@ export default function AddUserPage() {
             />
           </div>
 
+          {/* Username */}
           <div>
             <label className="block text-gray-700 mb-1">Username</label>
             <input
@@ -65,6 +91,7 @@ export default function AddUserPage() {
             />
           </div>
 
+          {/* Password */}
           <div>
             <label className="block text-gray-700 mb-1">Password</label>
             <input
@@ -77,6 +104,7 @@ export default function AddUserPage() {
             />
           </div>
 
+          {/* Role */}
           <div>
             <label className="block text-gray-700 mb-1">Role</label>
             <select
@@ -87,8 +115,11 @@ export default function AddUserPage() {
               className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-400 focus:outline-none"
             >
               <option value="">Select Role</option>
-              <option value="admin">Admin</option>
-              <option value="employee">Employee</option>
+              {roles.map((role) => (
+                <option key={role.id} value={role.id}>
+                  {role.role}
+                </option>
+              ))}
             </select>
           </div>
 

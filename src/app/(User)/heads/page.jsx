@@ -1,30 +1,34 @@
 export default function FormHeader() {
   return (
     <header className="bg-gradient-to-br from-blue-100 via-blue-900 to-teal-200 relative">
-      <div className="max-w-7xl mx-auto px-4 py-14 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between text-white">
+      <div className="max-w-7xl mx-auto px-4 py-14 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between text-white -mt-10 md:mt-0">
         {/* Text Section */}
         <div className="md:w-1/2 text-center md:text-left">
           {/* <div className="mb-1 "> 
             <img src="/images/3d-link-logo-brand-design-png-image-12-removebg-preview.png" alt="Join Us" className="w-25 h-25 md:w-1/2 md:h-1-2 mx-auto mb-1 rounded-full shadow-2xl" /> 
           </div> */}
-         <h3 className="text-2xl font-bold ml-25 mb-4">Join Us Today</h3>
-          <p className=" w-full text-lg ml-8 mb-8 md:mb-8">
+          <h3 className="text-2xl font-bold ml-6 mb-4 hidden md:block">
+            Join Us Today
+          </h3>
+
+          <p className="w-full text-lg ml-8 mb-8 hidden md:block">
             Start Enjoying our Awesome Services.
           </p>
+
         </div>
 
         {/* Image Section */}
-       <div className="md:w-1/2 text-center " style={{marginTop: '-20px'}}>
-        {/* Online Image */}
-        <img
-          src="/images/register.png" // Replace with your own image
-          alt="User registration"
-          className="w-15 h-15 md:w-15 md:h-15 mx-auto mb-2 rounded-full shadow-lg"
-        />
+        <div className="md:w-1/2 text-center " style={{ marginTop: '-20px' }}>
+          {/* Online Image */}
+          <img
+            src="/images/register.png" // Replace with your own image
+            alt="User registration"
+            className="w-15 h-15 md:w-15 md:h-15 mx-auto mb-2 rounded-full shadow-lg"
+          />
 
-        <h1 className="text-xl md:text-xl font-bold">Create Your Account</h1>
-        <p className="text-sm md:text-base mt-2">Join us and start your journey!</p>
-      </div>
+          <h1 className="text-xl md:text-xl font-bold">Create Your Account</h1>
+          <p className="text-sm md:text-base mt-2">Join us and start your journey!</p>
+        </div>
       </div>
 
       {/* Bottom Curve using SVG */}

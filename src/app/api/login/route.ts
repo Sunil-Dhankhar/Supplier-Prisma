@@ -47,7 +47,7 @@ export async function POST(req: Request) {
 
     res.cookies.set({
       name: "auth",
-      value: "true", // Replace with JWT/session token in production
+      value: "true",
       path: "/",
       httpOnly: true,
       sameSite: "strict",

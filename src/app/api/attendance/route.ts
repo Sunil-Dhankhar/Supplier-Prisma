@@ -4,8 +4,12 @@ import { query } from "@/lib/db";
 export async function GET() {
   try {
     const rows = await query(
-      "SELECT attendance.*, users.username FROM attendance JOIN users ON attendance.userid = users.id"
+      `SELECT attendance.*, users.username 
+      FROM attendance 
+      JOIN users ON attendance.userid = users.id
+      ORDER BY attendance.created_at DESC`
     );
+
     return NextResponse.json(rows);
   } catch (err: any) {
     console.error("DB error:", err.message, err.stack);

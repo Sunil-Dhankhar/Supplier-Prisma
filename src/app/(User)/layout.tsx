@@ -27,18 +27,19 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={`${geistSans.variable} ${geistMono.variable} antialiased `} >
+    <>
+    {/* <html lang="en">
+      <body className={`${geistSans.variable} ${geistMono.variable} antialiased `} > */}
         <Header />
         <Sidebar />
         <CountryProvider>
         <div className="ml-0 md:ml-60">{children}</div>
         </CountryProvider>
         {/* {children} */}
-      </body>
-    </html>
+    {/*   </body>
+    </html> */}
+  </>
   );
 }
 
 createTables();
-
