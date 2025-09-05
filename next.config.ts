@@ -22,9 +22,7 @@ if (process.env.NODE_ENV === "development") {
 }
 
 const nextConfig: NextConfig = {
-  devIndicators: {
-    buildActivity: false,
-  },
+  devIndicators: false
 };
 
 export default nextConfig;
