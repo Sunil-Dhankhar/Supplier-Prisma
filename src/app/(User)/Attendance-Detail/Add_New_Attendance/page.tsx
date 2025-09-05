@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import React, { useEffect, useState, useMemo } from "react";
 import Select from "react-select";
-import AttendanceStats from "./AttendanceStats"; // Adjust path if needed
+import AttendanceStats from "./AttendanceStats";
+
 
 type User = {
   id: string;
@@ -17,8 +18,16 @@ interface Role {
 
 type AttendanceStatus = "PRESENT" | "ABSENT";
 
+type EmployeeOption = {
+  value: string;
+  label: string;
+};
+
 export default function AddAttendance() {
   const [users, setUsers] = useState<User[]>([]);
+  const [roles, setRoles] = useState<Role[]>([]);
+  const [loading, setLoading] = useState(true);
+
   const [selectedEmployee, setSelectedEmployee] = useState<string>("");
   const [status, setStatus] = useState<AttendanceStatus | "">("PRESENT");
   const [extra, setExtra] = useState<string>("");
@@ -28,45 +37,37 @@ export default function AddAttendance() {
     { id: string; empName: string; status: string; extra: string; less: string }[]
   >([]);
 
-  // fetch users
   useEffect(() => {
-    fetch("/api/users")
-      .then((res) => res.json())
-      .then((data: { id: number; username: string; role: string }[]) => {
-        setUsers(data.map((u) => ({ id: String(u.id), username: u.username, role: u.role })));
-      })
-      .catch((err) => console.error("Error fetching users:", err));
-  }, []);
-
-  const [roles, setRoles] = useState<Role[]>([]);
-
-  useEffect(() => {
-    const fetchRoles = async () => {
+    async function fetchData() {
       try {
-        const res = await fetch("/api/roles");
-        const data: Role[] = await res.json();
-        setRoles(data);
-      } catch (error) {
-        console.error("Failed to fetch roles", error);
+        const [usersRes, rolesRes] = await Promise.all([
+          fetch("/api/users"),
+          fetch("/api/roles"),
+        ]);
+        if (!usersRes.ok || !rolesRes.ok) {
+          throw new Error("Failed to fetch data");
+        }
+        const usersData: User[] = await usersRes.json();
+        const rolesData: Role[] = await rolesRes.json();
+
+        setUsers(usersData.map((u) => ({ ...u, id: String(u.id) })));
+        setRoles(rolesData);
+        setLoading(false);
+      } catch (err) {
+        console.error("Error fetching users or roles:", err);
+        setLoading(false);
       }
-    };
-    fetchRoles();
+    }
+    fetchData();
   }, []);
 
-  type EmployeeOption = {
-    value: string;   // the employee ID
-    label: string;   // the display name
-  };
+  const employeeOptions: EmployeeOption[] = useMemo(() => {
+    return users.map((u) => {
+      const roleName = roles.find((r) => r.id === u.role)?.role || "Unknown";
+      return { value: u.id, label: `${u.username} (${roleName})` };
+    });
+  }, [users, roles]);
 
-  const employeeOptions: EmployeeOption[] = users.map((u) => {
-    const roleName = roles.find((r) => r.id === u.role)?.role || "Unknown";
-    return {
-      value: u.id,
-      label: `${u.username} (${roleName})`,
-    };
-  });
-
-  // handle submit
   const handleSubmit = async () => {
     if (!selectedEmployee || !status) {
       alert("Please select employee and status");
@@ -114,15 +115,14 @@ export default function AddAttendance() {
     }
   };
 
+  if (loading) return <div>Loading data...</div>;
+
   return (
     <div className="max-w-6xl mx-auto -mt-10 md:mt-10 space-y-8">
       {/* --- Inline Attendance Form --- */}
       <div className="p-6 bg-white rounded-xl shadow-md ">
-        <h2 className="text-xl font-semibold text-gray-800 mb-6">
-          Add Attendance
-        </h2>
+        <h2 className="text-xl font-semibold text-gray-800 mb-6">Add Attendance</h2>
 
-        {/* Responsive layout: column on mobile, row on md+ (same as your old desktop) */}
         <div className="flex flex-col gap-4 md:flex-row md:flex-wrap md:items-end">
           {/* Employee */}
           <div className="flex-1 min-w-[80px] md:max-w-[280px]">
@@ -132,11 +132,9 @@ export default function AddAttendance() {
             >
               Employee
             </label>
-            <Select<EmployeeOption>
+            <Select
               options={employeeOptions}
-              value={employeeOptions.find(
-                (option) => option.value === selectedEmployee
-              )}
+              value={employeeOptions.find((option) => option.value === selectedEmployee)}
               onChange={(option) => setSelectedEmployee(option?.value || "")}
               placeholder="Select"
               className="text-gray-800"
@@ -177,6 +175,8 @@ export default function AddAttendance() {
                   id="extra"
                   type="number"
                   step="0.1"
+                  min="0.0"
+                  max="60.0"
                   value={extra}
                   onChange={(e) => setExtra(e.target.value)}
                   placeholder="0"
@@ -195,6 +195,8 @@ export default function AddAttendance() {
                   id="less"
                   type="number"
                   step="0.1"
+                  min="0.0"
+                  max="60.0"
                   value={less}
                   onChange={(e) => setLess(e.target.value)}
                   placeholder="0"
@@ -220,5 +222,5 @@ export default function AddAttendance() {
       <AttendanceStats newLogs={logs} />
     </div>
   );
-
 }
+
