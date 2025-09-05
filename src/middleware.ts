@@ -23,6 +23,6 @@ export function middleware(req: NextRequest) {
 // Apply middleware to all pages except Next.js internals and /login
 export const config = {
   matcher: [
-    "/((?!_next/|favicon.ico|login|api/).*)", // catch-all except internal assets, /login, and /api
+    "/((?!_next/|favicon.ico|login|api/).*)",
   ],
 };
