@@ -28,7 +28,7 @@ export default function AddAttendance() {
   const [roles, setRoles] = useState<Role[]>([]);
   const [loading, setLoading] = useState(true);
 
-  const [selectedEmployee, setSelectedEmployee] = useState<string>("");
+  const [selectedEmployee, setSelectedEmployee] = useState<EmployeeOption | null>(null);
   const [status, setStatus] = useState<AttendanceStatus | "">("PRESENT");
   const [extra, setExtra] = useState<string>("");
   const [less, setLess] = useState<string>("");
@@ -74,15 +74,15 @@ export default function AddAttendance() {
       return;
     }
 
-    const emp = users.find((u) => u.id === selectedEmployee);
-    const empName = emp?.username || "";
+    const empId = selectedEmployee.value;
+    const empName = selectedEmployee.label;
 
     try {
       const res = await fetch("/api/attendance", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          userId: selectedEmployee,
+          userId: empId,
           status,
           extra: status === "PRESENT" ? extra : "0",
           less: status === "PRESENT" ? less : "0",
@@ -93,7 +93,7 @@ export default function AddAttendance() {
         setLogs((prev) => [
           ...prev,
           {
-            id: selectedEmployee,
+            id: empId,
             empName,
             status,
             extra: status === "PRESENT" ? extra : "0",
@@ -103,7 +103,7 @@ export default function AddAttendance() {
         setExtra("");
         setLess("");
         setStatus("");
-        setSelectedEmployee("");
+        setSelectedEmployee(null); // <-- reset properly
         alert("Attendance saved!");
       } else {
         const data = await res.json();
@@ -114,6 +114,7 @@ export default function AddAttendance() {
       alert("Error saving attendance");
     }
   };
+
 
   if (loading) return <div>Loading data...</div>;
 
@@ -134,9 +135,9 @@ export default function AddAttendance() {
             </label>
             <Select
               options={employeeOptions}
-              value={employeeOptions.find((option) => option.value === selectedEmployee)}
-              onChange={(option) => setSelectedEmployee(option?.value || "")}
-              placeholder="Select"
+              value={selectedEmployee}
+              onChange={(option) => setSelectedEmployee(option)}
+              placeholder="Select Employee"
               className="text-gray-800"
               isClearable
             />
