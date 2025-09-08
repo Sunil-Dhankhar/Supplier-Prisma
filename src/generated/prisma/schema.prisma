@@ -1,0 +1,66 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model users {
+  id         Int          @id @default(autoincrement())
+  username   String       @unique(map: "username") @db.VarChar(255)
+  password   String       @db.VarChar(255)
+  email      String?      @unique(map: "email") @db.VarChar(255)
+  role       Int
+  roleData   roles        @relation(fields: [role], references: [id])
+  attendance attendance[]
+}
+
+model roles {
+  id    Int        @id @default(autoincrement())
+  role  roles_role @unique(map: "role")
+  users users[]
+}
+
+model attendance {
+  id         Int               @id @default(autoincrement())
+  userid     Int
+  status     attendance_status
+  extra      Float?            @db.Float
+  less       Float?            @db.Float
+  created_at DateTime          @default(now()) @db.DateTime(0)
+  users      users             @relation(fields: [userid], references: [id], onDelete: Cascade, onUpdate: Restrict, map: "attendance_ibfk_1")
+
+  @@index([userid], map: "userid")
+}
+
+model suppliers {
+  id           Int      @id @default(autoincrement())
+  fname        String?  @db.VarChar(100)
+  lname        String?  @db.VarChar(100)
+  email        String?  @db.VarChar(100)
+  phone        String?  @db.LongText
+  com_address  String?  @db.VarChar(255)
+  website      String?  @db.VarChar(255)
+  country      String?  @db.VarChar(100)
+  vendor_type  String?  @db.VarChar(100)
+  legal_source String?  @db.VarChar(100)
+  products     String?  @db.LongText
+  tax_id       String?  @db.VarChar(100)
+  certified    String?  @db.LongText
+  since        String?  @db.VarChar(100)
+  created_on   DateTime @default(now()) @db.DateTime(0)
+}
+
+enum roles_role {
+  admin
+  user
+  manager
+}
+
+enum attendance_status {
+  PRESENT
+  ABSENT
+}

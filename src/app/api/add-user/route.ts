@@ -1,37 +1,38 @@
 import { NextResponse } from "next/server";
-import { query } from "@/lib/db";
-import crypto from "crypto";
+import bcrypt from "bcrypt";
+import { prisma } from "@/lib/prisma"; 
 
 export async function POST(req: Request) {
   try {
     const body = await req.json();
+    console.log(body);
     const { email, username, password, role } = body;
+    const roleId = parseInt(role, 10);
 
-    if (!email || !username || !password || !role) {
+    if (!email || !username || !password || isNaN(roleId)) {
       return NextResponse.json(
         { error: "All fields (email, username, password, role) are required" },
         { status: 400 }
       );
     }
 
-    // Hash the password using MD5
-    const hashedPassword = crypto
-      .createHash("md5")
-      .update(password)
-      .digest("hex");
+    const hashedPassword = await bcrypt.hash(password, 10);
 
-    // Insert into database
-    const result = await query(
-      "INSERT INTO users (email, username, password, role) VALUES (?, ?, ?, ?)",
-      [email, username, hashedPassword, role]
-    );
+    const user = await prisma.users.create({
+      data: {
+        email,
+        username,
+        password: hashedPassword,
+        role: roleId ,
+      },
+    });
 
     return NextResponse.json({
       message: "User added successfully!",
-      insertId: (result as any).insertId,
+      insertId: user.id,
     });
   } catch (err: any) {
-    console.error("DB error:", err.message, err.stack);
+    console.error("DB error:", err.message);
     return NextResponse.json({ error: "Database error" }, { status: 500 });
   }
 }

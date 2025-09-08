@@ -1,4 +1,4 @@
-import mariadb, { Pool, PoolConnection } from "mariadb";
+/* import mariadb, { Pool, PoolConnection } from "mariadb";
 
 let pool: Pool;
 
@@ -94,3 +94,4 @@ export async function createTables() {
     if (conn) conn.release();
   }
 }
+ */

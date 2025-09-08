@@ -1,16 +1,13 @@
-// app/api/roles/route.ts
 import { NextResponse } from "next/server";
-import { query } from "@/lib/db";
+import bcrypt from "bcrypt";
+import { prisma } from "@/lib/prisma"; 
 
 export async function GET() {
-try {
-    const rows = await query(
-      `SELECT * FROM roles`
-    );
-
-    return NextResponse.json(rows);
+  try {
+    const roles = await prisma.roles.findMany();
+    return NextResponse.json(roles);
   } catch (err: any) {
-    console.error("DB error:", err.message, err.stack);
-    return NextResponse.json({ error: err.message }, { status: 500 });
+    console.error("DB error:", err.message);
+    return NextResponse.json({ error: "Database error" }, { status: 500 });
   }
 }

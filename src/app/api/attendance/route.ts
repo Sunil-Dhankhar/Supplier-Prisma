@@ -1,19 +1,31 @@
 import { NextResponse } from "next/server";
-import { query } from "@/lib/db";
+import { prisma } from "@/lib/prisma";
+
+// Allowed enum values for attendance status
+const validStatuses = ["PRESENT", "ABSENT"];
 
 export async function GET() {
   try {
-    const rows = await query(
-      `SELECT attendance.*, users.username 
-      FROM attendance 
-      JOIN users ON attendance.userid = users.id
-      ORDER BY attendance.created_at DESC`
-    );
+    const rows = await prisma.attendance.findMany({
+      orderBy: { created_at: "desc" },
+      include: {
+        users: {
+          select: {
+            username: true,
+          },
+        },
+      },
+    });
 
-    return NextResponse.json(rows);
+    const result = rows.map((record) => ({
+      ...record,
+      username: record.users?.username,
+    }));
+
+    return NextResponse.json(result);
   } catch (err: any) {
     console.error("DB error:", err.message, err.stack);
-    return NextResponse.json({ error: err.message }, { status: 500 });
+    return NextResponse.json({ error: "Database error" }, { status: 500 });
   }
 }
 
@@ -22,24 +34,41 @@ export async function POST(req: Request) {
     const body = await req.json();
     const { userId, status, extra, less } = body;
 
-    if (!extra || !less) {
+    if (!userId || !status) {
       return NextResponse.json(
         { error: "userId and status are required" },
         { status: 400 }
       );
     }
 
-    const result = await query(
-      "INSERT INTO attendance (userid, status, extra, less) VALUES (?, ?, ?, ?)",
-      [userId, status, extra || null, less || null]
-    );
+    const parsedUserId = parseInt(userId);
+
+    if (isNaN(parsedUserId)) {
+      return NextResponse.json(
+        { error: "Invalid userId" },
+        { status: 400 }
+      );
+    }
+
+    const normalizedStatus = status.toUpperCase();
+
+    const result = await prisma.attendance.create({
+      data: {
+        userid: parsedUserId,
+        status: normalizedStatus as any, // as you already had it
+        extra: extra !== undefined && extra !== null ? parseFloat(extra) : null, // ✅ float conversion
+        less: less !== undefined && less !== null ? parseFloat(less) : null,     // ✅ float conversion
+      },
+    });
 
     return NextResponse.json({
       message: "Attendance saved",
-      insertId: (result as any).insertId,
+      insertId: result.id,
     });
+
   } catch (err: any) {
-    console.error("DB error:", err);
+    console.error("DB error:", err.message);
     return NextResponse.json({ error: "Database error" }, { status: 500 });
   }
 }
+
